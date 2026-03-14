@@ -1,15 +1,22 @@
 public class Main {
+
+    private static final int ROWS = 6;
+
     public static void main(String[] args) {
 
-        int n = 6;
+        for (int i = 1; i <= ROWS; i++) {
 
-        for (int i = 1; i <= n; i++) {
-
-            int num = i % 2;   // starting number for each row
+            int num = (i + 1) % 2;   // correct starting value
 
             for (int j = 1; j <= i; j++) {
+
                 System.out.print(num);
-                num = 1 - num;   // alternate between 0 and 1
+
+                if (j < i) {   // add space except last number
+                    System.out.print(" ");
+                }
+
+                num = 1 - num;   // alternate 0 and 1
             }
 
             System.out.println();
